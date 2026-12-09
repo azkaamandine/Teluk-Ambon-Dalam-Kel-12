@@ -3,7 +3,7 @@ let mapInstance = null;
 let pointLayerGroup = null;
 
 async function initDashboard() {
-  const res = await fetch('data/dashboard_data.json');
+  const res = await fetch('dashboard_data.json');
   GLOBAL_DATA = await res.json();
 
   renderKPIs();
