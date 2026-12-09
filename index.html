@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Kajian Oseanografi — Teluk Ambon Dalam (Kelompok 14)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">OSPAN ITB • KELOMPOK 14</span>
+      <h1>Teluk Ambon Dalam: Pertukaran Air di Balik Ambang Galala–Poka</h1>
+      <p>Kajian Oseanografi Pantai Terpadu (128,0°–128,3° BT; 3,6°–3,8° LS) • Berbasis Data Publik Terolah</p>
+    </div>
+    <nav class="nav-pills">
+      <a href="#panel1">1. Ringkasan</a>
+      <a href="#panel2">2. Peta WebGIS</a>
+      <a href="#panel3">3. Deret Waktu</a>
+      <a href="#panel4">4. Prediksi vs Data</a>
+      <a href="#panel5">5. Uji Klaim</a>
+      <a href="#panel6">6. Kalkulator</a>
+      <a href="#panel7">7. Skenario H8</a>
+      <a href="#panel8">8. Metode & Data</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- KPI BAR -->
+    <section class="kpi-grid" id="kpiBar"></section>
+
+    <!-- PANEL 1: RINGKASAN PEMANGKU KEPENTINGAN -->
+    <section class="card" id="panel1">
+      <div class="card-header">
+        <h2>Panel 1 — Ringkasan untuk Pemangku Kepentingan (Pemkot Ambon & Pembudidaya)</h2>
+        <span class="tag">Bahasa Awam • Tanpa Rumus • &le; 300 Kata</span>
+      </div>
+      <div class="stakeholder-box">
+        <p><strong>Apakah memperdalam atau melebarkan ambang Galala–Poka akan memperbaiki kualitas air Teluk Ambon Dalam?</strong></p>
+        <p>
+          Memperdalam ambang Galala–Poka jauh lebih efektif memperbaiki kualitas air dasar dibandingkan sekadar melebarkan ambang. Lapisan permukaan Teluk Ambon Dalam sebenarnya sudah bertukar secara rutin oleh pasang surut dalam waktu sekitar 3 hingga 6 hari. Namun, air di lapisan dasar yang lebih dalam terperangkap di balik ambang dangkal sehingga oksigen mudah menipis dan limbah menumpuk. Memperdalam ambang membuka jalan bagi air laut luar yang lebih berat dan kaya oksigen untuk masuk menyapu lapisan dasar, sedangkan pelebaran ambang terutama hanya memperbesar aliran bolak-balik di permukaan. Meski demikian, pengerukan fisik saja tidak cukup tanpa pengendalian limbah domestik dan sedimentasi sungai dari daratan Kota Ambon.
+        </p>
+        <p><strong>Musim apa yang paling kritis bagi budidaya perikanan?</strong></p>
+        <p>
+          Periode paling kritis bagi budidaya di Teluk Ambon Dalam terjadi pada <strong>Musim Barat hingga Peralihan I (Desember–April)</strong> serta saat fase <strong>pasang perbani (neap tide)</strong>. Pada bulan-bulan tersebut, curah hujan tinggi membawa limbah dan nutrien dari darat, sementara air laut di luar teluk menjadi hangat dan ringan sehingga tidak mampu melimpas turun menggantikan air dasar di dalam teluk. Sebaliknya, pada <strong>Musim Timur (Juni–Agustus)</strong>, angin tenggara mendinginkan perairan luar teluk dan meningkatkan berat jenisnya sehingga terjadi pembaruan air dasar secara alami. Pembudidaya disarankan mengurangi kepadatan tebar keramba dan mengantisipasi penurunan oksigen terutama saat kombinasi musim hujan dan pasang perbani.
+        </p>
+      </div>
+    </section>
+
+    <!-- PANEL 2: PETA INTERAKTIF WEBGIS -->
+    <section class="card" id="panel2">
+      <div class="card-header">
+        <h2>Panel 2 — Peta Interaktif WebGIS Batimetri, Ambang Galala–Poka & Zona Mixing</h2>
+        <div class="controls">
+          <label for="layerSelect">Lapisan Peta:</label>
+          <select id="layerSelect">
+            <option value="bathy">Batimetri BATNAS (m)</option>
+            <option value="sh">Zona Kriteria Simpson-Hunter log10(h/U³)</option>
+          </select>
+        </div>
+      </div>
+      <div class="map-wrapper">
+        <div id="map"></div>
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: STASIUN & DERET WAKTU -->
+    <section class="card" id="panel3">
+      <div class="card-header">
+        <h2>Panel 3 — Stasiun & Deret Waktu (Pasut Harmonik, Angin Musiman & Termoklin)</h2>
+        <div class="controls">
+          <label for="seasonSelect">Profil Vertikal GLORYS:</label>
+          <select id="seasonSelect">
+            <option value="Musim_Barat_Jan">Musim Barat (Januari)</option>
+            <option value="Peralihan_1_Apr">Peralihan I (April)</option>
+            <option value="Musim_Timur_Jul" selected>Musim Timur (Juli)</option>
+            <option value="Peralihan_2_Okt">Peralihan II (Oktober)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div id="chartTide" class="plot-box"></div>
+        <div id="chartHarmonic" class="plot-box"></div>
+      </div>
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div id="chartSeasonal" class="plot-box"></div>
+        <div id="chartProfile" class="plot-box"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: PREDIKSI TEORI (H3) VS HASIL DATA -->
+    <section class="card" id="panel4">
+      <div class="card-header">
+        <h2>Panel 4 — Perbandingan Prediksi Teori (H3) vs Hasil Data Terolah (B3)</h2>
+        <span class="tag">4 Hitungan Wajib Kartu Kasus</span>
+      </div>
+      <div class="table-responsive">
+        <table id="tableB3">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Parameter & Rumus Fisis</th>
+              <th>Prediksi Skala H3</th>
+              <th>Nilai Hasil Data</th>
+              <th>Selisih & Interpretasi Fisis</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANEL 5: UJI KLAIM -->
+    <section class="card" id="panel5">
+      <div class="card-header">
+        <h2>Panel 5 — Uji Klaim Pemangku Kepentingan</h2>
+        <span class="verdict-badge">PUTUSAN: BENAR SEBAGIAN</span>
+      </div>
+      <p class="claim-quote">
+        “Teluk Ambon Dalam tercemar karena ambang menghalangi pertukaran air.”
+      </p>
+      <div class="evidence-grid">
+        <div class="evidence-item">
+          <h4>Bukti 1 — Lapisan Atas Tetap Bertukar Cepat Lewat Prisma Pasut</h4>
+          <p id="ev1Text"></p>
+          <a href="#panel3" class="btn-link">Lihat Grafik Pasut & Prisma &rarr;</a>
+        </div>
+        <div class="evidence-item">
+          <h4>Bukti 2 — Ambang Menghalangi Pembaruan Air Dalam Saat Stratifikasi Kuat</h4>
+          <p id="ev2Text"></p>
+          <a href="#panel3" class="btn-link">Lihat Profil Termoklin GLORYS &rarr;</a>
+        </div>
+        <div class="evidence-item">
+          <h4>Bukti 3 — Kontras Pengadukan (Simpson-Hunter) Ambang vs Cekungan</h4>
+          <p id="ev3Text"></p>
+          <a href="#panel2" class="btn-link">Lihat Peta Zona Mixing &rarr;</a>
+        </div>
+      </div>
+      <div class="theory-fail-box">
+        <strong>Di Mana Teori Sederhana Gagal (B4.d):</strong> Model prisma pasut 1-lapis mengasumsikan seluruh volume teluk teraduk homogen dan terganti dalam &lt; 6 hari. Pada kenyataannya, profil vertikal menunjukkan kolom air berlapis kuat (<em>stratified</em>) di cekungan dalam sehingga pertukaran hanya menyapu lapisan atas di atas kedalaman ambang, sedangkan air dasar terisolasi berbulan-bulan hingga datang intrusi air padat Musim Timur.
+      </div>
+    </section>
+
+    <!-- PANEL 6: KALKULATOR INTERAKTIF "BAGAIMANA JIKA" -->
+    <section class="card" id="panel6">
+      <div class="card-header">
+        <h2>Panel 6 — Kalkulator Interaktif “Bagaimana Jika” (Simulasi Skenario Pengerukan & Iklim)</h2>
+        <span class="tag">Nilai Bawaan dari Data Terolah</span>
+      </div>
+      <div class="calc-layout">
+        <div class="sliders-box">
+          <div class="slider-group">
+            <label>Kedalaman Ambang Galala–Poka ($h_{	ext{ambang}}$): <strong id="valHsill">12.0</strong> m</label>
+            <input type="range" id="sliderHsill" min="2" max="35" step="0.5" value="12" />
+            <small>Geser untuk mensimulasikan pengerukan ambang atau pendangkalan sedimentasi.</small>
+          </div>
+          <div class="slider-group">
+            <label>Lebar Efektif Ambang ($W_{	ext{ambang}}$): <strong id="valWsill">650</strong> m</label>
+            <input type="range" id="sliderWsill" min="300" max="1500" step="50" value="650" />
+            <small>Geser untuk mensimulasikan pelebaran saluran ambang.</small>
+          </div>
+          <div class="slider-group">
+            <label>Kedalaman Termoklin Luar Teluk ($z_{	ext{termoklin}}$): <strong id="valZtherm">109.7</strong> m</label>
+            <input type="range" id="sliderZtherm" min="10" max="150" step="1" value="109.7" />
+            <small>Simulasi penaikan termoklin saat upwelling kuat / El Niño / IOD+.</small>
+          </div>
+          <button id="btnResetCalc" class="btn-reset">Reset ke Nilai Data Asli</button>
+        </div>
+        <div class="calc-results" id="calcResults"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 7: SKENARIO TAMBAHAN (H8) -->
+    <section class="card" id="panel7">
+      <div class="card-header">
+        <h2>Panel 7 — Skenario Tambahan (H8)</h2>
+        <span class="tag">Kerangka Analisis Sama</span>
+      </div>
+      <div class="h8-box">
+        <p><strong>Status Skenario H8:</strong> Siap dijalankan menggunakan mesin perhitungan yang sama pada Panel 6.</p>
+        <p><em>Contoh Simulasi Kesiapan H8 (Pendangkalan Ambang 30% akibat Sedimentasi DAS + El Niño/Upwelling Kuat):</em> Jika sedimentasi memperdangkal ambang menjadi 70% kedalaman awal dan termoklin luar naik hingga kedalaman 20 m, arus pasut di ambang meningkat namun hambatan topografi terhadap pembaruan air dasar semakin ekstrem kecuali saat puncak upwelling Musim Timur.</p>
+      </div>
+    </section>
+
+    <!-- PANEL 8: METODE, METADATA & KETERBATASAN DATA -->
+    <section class="card" id="panel8">
+      <div class="card-header">
+        <h2>Panel 8 — Metode, Reprodusibilitas Dataset & Keterbatasan</h2>
+        <span class="tag">Repositori Publik & Audit Data</span>
+      </div>
+      <div class="table-responsive">
+        <table id="tableMeta">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Dataset & Sumber</th>
+              <th>Berkas Lokal</th>
+              <th>Resolusi & Domain</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="limitations-grid">
+        <div>
+          <h4>Keterbatasan Data Publik</h4>
+          <ul>
+            <li><strong>Resolusi Grid Global:</strong> GLORYS12V1 (0,083° &approx; 9 km) dan OSTIA (0,05° &approx; 5,5 km) tidak masuk ke dalam Teluk Ambon Dalam yang lebarnya &lt; 3 km, sehingga profil vertikal hanya mewakili massa air di Teluk Ambon Luar / Laut Banda.</li>
+            <li><strong>Batimetri Ambang:</strong> BATNAS (~185 m) merata-ratakan kedalaman di celah sempit Galala–Poka (~650 m), sehingga pengukuran pemeruman multibeam lokal tetap diperlukan untuk desain teknis pengerukan.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Rekomendasi Pengukuran Lapangan (B5)</h4>
+          <ul>
+            <li><strong>Transek CTD + DO + Turbiditas Bulanan:</strong> Dari Teluk Ambon Luar melintasi ambang hingga palung Teluk Ambon Dalam untuk memetakan intrusi air padat dan zona hipoksia dasar.</li>
+            <li><strong>ADCP Tambat di Ambang Galala–Poka (30 hari):</strong> Mengukur profil kecepatan arus 2-lapis (aliran masuk di dasar vs aliran keluar di permukaan) selama siklus purnama–perbani.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>OSPAN Ujian Tugas Besar — FITB Institut Teknologi Bandung • Kelompok 14 (Teluk Ambon Dalam)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
